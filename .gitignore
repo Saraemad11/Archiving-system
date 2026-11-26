@@ -1,0 +1,22 @@
+.venv/
+instance/
+.scratch/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+backups/
+
+# local data and secrets — never committed
+*.db
+*.db-shm
+*.db-wal
+*.key
+DEMO_CREDENTIALS*.txt
+VIDEO_CREDENTIALS*.json
+tessdata/
+.claude/
+
+# demo film: filmed frames and render output (the finished film is in web/assets/media)
+demo-video/work/
+demo-video/out/
