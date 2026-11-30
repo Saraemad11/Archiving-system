@@ -39,3 +39,13 @@
 
 ## ما لا تدّعيه المنظومة
 البريد الإلكتروني، فحص ClamAV، OCR للصور الممسوحة، والتوقيع الإلكتروني: واجهاتها جاهزة وحالتها تظهر «غير مُعد» حتى تُضبط بيانات المزود. استخراج النص من ملفات PDF النصية يعمل محليًا.
+
+## النشر على Render
+
+1. على Render: **New → Blueprint** واختاري هذا المستودع؛ الملف `render.yaml` يجهز كل شيء (خدمة ويب + قرص دائم للبيانات).
+2. سيطلب Render قيمة **EIMS_ADMIN_PASSWORD**: كلمة مرور المدير التنفيذي (12 حرفًا على الأقل، و3 أنواع من: حروف صغيرة/كبيرة/أرقام/رموز، ولا تحتوي على اسم المستخدم). اسم المستخدم `admin`.
+3. أول دخول يطلب تفعيل التحقق بخطوتين (تطبيق Google Authenticator أو ما يماثله).
+4. **EIMS_MASTER_KEY** يولّده Render تلقائيًا ويشفّر كل الملفات المرفوعة — احتفظي بنسخة منه في مكان آمن.
+
+The service needs a paid instance (Starter) because the free plan has no persistent disk: the database,
+uploaded files and daily backups live on the disk mounted at `/var/data`.

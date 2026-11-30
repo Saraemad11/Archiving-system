@@ -1,0 +1,42 @@
+# Render Blueprint — Dashboard → New → Blueprint → pick this repository.
+# One web service with a persistent disk: the SQLite database, uploaded files and daily backups live on the disk,
+# so they survive deploys and restarts. (Render's free plan has no disks — data there would be lost.)
+services:
+  - type: web
+    name: archiving-system
+    runtime: python
+    plan: starter
+    region: frankfurt
+    buildCommand: pip install -r backend/requirements.txt
+    # bootstrap is idempotent: migrations, reference data, the first admin (from the env vars below) and the
+    # issuer/entity code registry on the first run only
+    startCommand: cd backend && python -m app.cli bootstrap && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/public/branding
+    disk:
+      name: archive-data
+      mountPath: /var/data
+      sizeGB: 2
+    envVars:
+      - key: EIMS_ENV
+        value: production
+      # Render's proxy terminates HTTPS: let uvicorn trust its forwarded headers (scheme, client address)
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: EIMS_INSTANCE_DIR
+        value: /var/data/instance
+      - key: EIMS_SECURE_COOKIES
+        value: "true"
+      - key: EIMS_TRUSTED_PROXY_COUNT
+        value: "1"
+      - key: EIMS_MFA_ENFORCE
+        value: "true"
+      # encrypts every stored file — generated once by Render; keep a copy somewhere safe, files cannot be read without it
+      - key: EIMS_MASTER_KEY
+        generateValue: true
+      # the first super admin (the Executive Director); created only while no super admin exists
+      - key: EIMS_ADMIN_USERNAME
+        value: admin
+      - key: EIMS_ADMIN_PASSWORD
+        sync: false
+      - key: EIMS_SEED_DEMO
+        value: "false"

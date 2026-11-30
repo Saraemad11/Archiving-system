@@ -1,0 +1,79 @@
+{
+ "_note": "Outgoing-code registry copied from the previous archive system's dropdowns (issuers أ…و, alliance members م1–م7). Loaded once by `app.cli bootstrap` when the registry is empty; edit it afterwards from «رموز الصادر والجهات».",
+ "correspondents": [
+  {
+   "code": "أ",
+   "name": "المهندس خالد عبدالعزيز",
+   "title": null,
+   "sort_order": 1
+  },
+  {
+   "code": "ب",
+   "name": "السفيرة نبيلة مكرم",
+   "title": null,
+   "sort_order": 2
+  },
+  {
+   "code": "ج",
+   "name": "أ. حاتم متولي",
+   "title": null,
+   "sort_order": 3
+  },
+  {
+   "code": "د",
+   "name": "الدكتورة آية إمام",
+   "title": null,
+   "sort_order": 4
+  },
+  {
+   "code": "و",
+   "name": "الأستاذ عمرو طلبة",
+   "title": null,
+   "sort_order": 5
+  }
+ ],
+ "entities": [
+  {
+   "code": "م1",
+   "name": "الاتحاد العام للجمعيات والمؤسسات الأهلية",
+   "category": "member",
+   "sort_order": 1
+  },
+  {
+   "code": "م2",
+   "name": "حياة كريمة",
+   "category": "member",
+   "sort_order": 2
+  },
+  {
+   "code": "م3",
+   "name": "جمعية الأورمان / مستشفى شفاء الأورمان",
+   "category": "member",
+   "sort_order": 3
+  },
+  {
+   "code": "م4",
+   "name": "بنك الطعام المصري",
+   "category": "member",
+   "sort_order": 4
+  },
+  {
+   "code": "م5",
+   "name": "بنك الشفاء المصري",
+   "category": "member",
+   "sort_order": 5
+  },
+  {
+   "code": "م6",
+   "name": "جمعية رسالة للأعمال الخيرية",
+   "category": "member",
+   "sort_order": 6
+  },
+  {
+   "code": "م7",
+   "name": "جمعية الباقيات الصالحات",
+   "category": "member",
+   "sort_order": 7
+  }
+ ]
+}

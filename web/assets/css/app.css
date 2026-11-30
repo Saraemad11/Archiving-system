@@ -1016,3 +1016,6 @@ tbody tr.rv { transform: translateY(8px); }
 .stage-steps .st-step.done .st-n { border-color: var(--brand); background: var(--brand); color: #fff; }
 .stage-steps .st-n svg { width: 16px; height: 16px; }
 .stage-steps .st-t { font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+
+/* printing: the two-row top bar, section tabs and floating controls never go on paper */
+@media print { header.topbar, .subnav, .navrow, .menu-btn, .scroll-line, .route-bar, .to-top, .toasts, .drawer, .drawer-back { display: none !important; } .main { padding: 0 !important; } }
